@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#inicio" data-voltar>▦ Central de Utilidades</a>
+    <nav>
+      <a href="#inicio" data-voltar>Início</a>
+      <a href="#ferramentas" data-voltar>Ferramentas</a>
+      <a href="#sobre" id="link-sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="vista-inicio">
+      <section class="hero" id="inicio">
+        <div class="hero-texto">
+          <h1>Central de Utilidades</h1>
+          <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+        </div>
+        <svg class="hero-img" viewBox="0 0 260 170" role="img" aria-label="Calculadora e gráfico de barras">
+          <ellipse cx="140" cy="90" rx="115" ry="68" fill="#e9e4fb"/>
+          <g transform="rotate(-6 130 80)">
+            <rect x="85" y="20" width="95" height="120" rx="10" fill="#1f6fe5"/>
+            <rect x="94" y="30" width="77" height="24" rx="4" fill="#cfe3ff"/>
+            <g fill="#8dbbff"><rect x="94" y="62" width="22" height="14" rx="3"/><rect x="121" y="62" width="22" height="14" rx="3"/><rect x="148" y="62" width="22" height="14" rx="3"/><rect x="94" y="82" width="22" height="14" rx="3"/><rect x="121" y="82" width="22" height="14" rx="3"/><rect x="148" y="82" width="22" height="14" rx="3"/><rect x="94" y="102" width="22" height="14" rx="3"/><rect x="121" y="102" width="22" height="14" rx="3"/></g>
+          </g>
+          <g fill="#f5b82e"><ellipse cx="62" cy="128" rx="22" ry="8"/><ellipse cx="62" cy="120" rx="22" ry="8"/><ellipse cx="68" cy="111" rx="20" ry="7"/></g>
+          <g fill="#2f80ed"><rect x="190" y="104" width="12" height="26"/><rect x="208" y="84" width="12" height="46"/><rect x="226" y="56" width="12" height="74"/></g>
+        </svg>
+      </section>
+
+      <section class="cartoes" id="ferramentas" aria-label="Ferramentas">
+        <article class="cartao c-azul">
+          <span class="icone">%</span>
+          <div class="conteudo"><h2>Calculadora de Descontos</h2>
+          <p>Descubra quanto você economiza em uma compra.</p>
+          <button class="btn" data-abrir="descontos">Calcular desconto ›</button></div>
+        </article>
+        <article class="cartao c-verde">
+          <span class="icone">▭</span>
+          <div class="conteudo"><h2>Calculadora de Parcelas</h2>
+          <p>Calcule o valor das parcelas de uma compra.</p>
+          <button class="btn" data-abrir="parcelas">Calcular parcelas ›</button></div>
+        </article>
+        <article class="cartao c-roxo">
+          <span class="icone">▂▄▆</span>
+          <div class="conteudo"><h2>Simulador de Investimentos</h2>
+          <p>Simule o crescimento de um investimento ao longo do tempo.</p>
+          <button class="btn" data-abrir="investimentos">Simular investimento ›</button></div>
+        </article>
+        <article class="cartao c-laranja">
+          <span class="icone">☺☺</span>
+          <div class="conteudo"><h2>Divisor de Despesas</h2>
+          <p>Descubra quanto cada pessoa deve pagar em uma conta compartilhada.</p>
+          <button class="btn" data-abrir="despesas">Dividir despesas ›</button></div>
+        </article>
+      </section>
+    </div>
+
+    <div id="vista-ferramenta" hidden>
+      <button class="voltar" data-voltar>← Voltar para as ferramentas</button>
+
+      <!-- Descontos -->
+      <section class="ferramenta" id="descontos" hidden>
+        <form class="painel" novalidate>
+          <h2>Calculadora de Descontos</h2>
+          <p class="desc">Descubra quanto você economiza em uma compra.</p>
+          <label for="desc-preco">Preço original (R$)</label>
+          <input id="desc-preco" type="text" inputmode="decimal" placeholder="200,00">
+          <label for="desc-perc">Desconto (%)</label>
+          <input id="desc-perc" type="text" inputmode="decimal" placeholder="15">
+          <p class="erro" role="alert"></p>
+          <button class="btn" type="submit">Calcular desconto</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Parcelas -->
+      <section class="ferramenta" id="parcelas" hidden>
+        <form class="painel" novalidate>
+          <h2>Calculadora de Parcelas</h2>
+          <p class="desc">Compra parcelada sem juros.</p>
+          <label for="parc-total">Valor total da compra (R$)</label>
+          <input id="parc-total" type="text" inputmode="decimal" placeholder="1200,00">
+          <label for="parc-qtd">Quantidade de parcelas</label>
+          <input id="parc-qtd" type="text" inputmode="numeric" placeholder="6">
+          <p class="erro" role="alert"></p>
+          <button class="btn" type="submit">Calcular parcelas</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Investimentos -->
+      <section class="ferramenta" id="investimentos" hidden>
+        <form class="painel" novalidate>
+          <h2>Simulador de Investimentos</h2>
+          <p class="desc">Rendimento aplicado todo mês; aporte feito ao final do mês.</p>
+          <label for="inv-inicial">Investimento inicial (R$)</label>
+          <input id="inv-inicial" type="text" inputmode="decimal" placeholder="1000,00">
+          <label for="inv-aporte">Aporte mensal (R$)</label>
+          <input id="inv-aporte" type="text" inputmode="decimal" placeholder="200,00">
+          <label for="inv-taxa">Taxa de rendimento mensal (%)</label>
+          <input id="inv-taxa" type="text" inputmode="decimal" placeholder="1,00">
+          <label for="inv-meses">Período (meses)</label>
+          <input id="inv-meses" type="text" inputmode="numeric" placeholder="12">
+          <p class="erro" role="alert"></p>
+          <button class="btn" type="submit">Simular investimento</button>
+        </form>
+        <div class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Despesas -->
+      <section class="ferramenta" id="despesas" hidden>
+        <div class="painel">
+          <h2>Divisor de Despesas</h2>
+          <p class="desc">Adicione as despesas e informe quantas pessoas vão dividir.</p>
+          <form id="form-despesa" novalidate>
+            <label for="desp-desc">Descrição</label>
+            <input id="desp-desc" type="text" placeholder="Almoço" maxlength="40">
+            <label for="desp-valor">Valor (R$)</label>
+            <input id="desp-valor" type="text" inputmode="decimal" placeholder="80,00">
+            <p class="erro" role="alert"></p>
+            <button class="btn btn-sec" type="submit">Adicionar despesa</button>
+          </form>
+          <h3>Despesas incluídas</h3>
+          <ul id="lista-despesas" class="lista"></ul>
+          <label for="desp-pessoas">Quantidade de pessoas</label>
+          <input id="desp-pessoas" type="text" inputmode="numeric" value="2">
+          <p class="erro" id="erro-pessoas" role="alert"></p>
+        </div>
+        <div class="resultado" id="resultado-despesas" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dlg-sobre" class="dialogo">
+    <h2>Sobre</h2>
+    <p>Projeto Integrador desenvolvido com HTML, CSS e JavaScript puro. Todos os cálculos acontecem no seu navegador, sem envio de dados.</p>
+    <button class="btn" id="fechar-sobre" type="button">Fechar</button>
+  </dialog>
+
+  <footer class="rodape">© 2026 – Central de Utilidades</footer>
+  <script src="script.js"></script>
+</body>
+</html>
