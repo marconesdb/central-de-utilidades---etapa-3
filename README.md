@@ -37,31 +37,10 @@ central-de-utilidades/
     └── tela-inicial.png
 ```
 
-## Esboço do layout
-
-```
-Cabeçalho: [▦ Central de Utilidades]            Início | Ferramentas | Sobre
-+----------------------------+--------------------------+
-| FORMULÁRIO                 | RESULTADO                |
-| rótulo + campo (1 por dado)| linhas "rótulo: valor"   |
-| [Botão de ação]            | linha final em destaque  |
-+----------------------------+--------------------------+
-Descontos : preço original, desconto %     -> original, economia, preço final
-Parcelas  : valor total, nº de parcelas    -> total, nº de parcelas, valor da parcela
-Investir  : inicial, aporte, taxa %, meses -> saldo final, total investido, rendimento
-Despesas  : descrição, valor, [Adicionar]  -> lista com [Remover], nº de pessoas -> total, por pessoa
-Rodapé: © 2026 – Central de Utilidades
-```
 
 ## Como executar
 
 1. Baixe ou clone o repositório.
 2. Abra o arquivo `index.html` em qualquer navegador moderno. Não é preciso instalar nada.
 
-## Enviando para o GitHub
 
-```bash
-git add .
-git commit -m "first commit"
-git push
-```
